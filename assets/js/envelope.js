@@ -52,11 +52,13 @@ const notFound = () => fail('THIS PRESENT COULD NOT BE FOUND.', 'Please check th
 
 export async function initEnvelope() {
   scatter($('dust'), 18);
-  const token = new URLSearchParams(location.hash.slice(1)).get('t');
+  const preview = new URLSearchParams(location.search).has('preview') && sessionStorage.getItem('mc-preview');
+  const token = preview ? 'preview' : location.pathname.match(/^\/p\/([\w-]+)/)?.[1] ?? new URLSearchParams(location.hash.slice(1)).get('t');
   addEventListener('hashchange', () => location.reload());
   if (!token) return notFound();
-  let data;
-  try {
+  let data = preview ? JSON.parse(preview) : null;
+  if (preview) document.body.insertAdjacentHTML('afterbegin', '<p class="center"><strong>Preview only. Close this tab to return to editing.</strong></p>');
+  else try {
     const res = await fetch('/api/envelope', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token })
