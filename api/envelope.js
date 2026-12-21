@@ -7,10 +7,10 @@ module.exports = async (req, res) => {
   if (typeof token !== 'string' || !/^[A-Za-z0-9_-]{32,128}$/.test(token)) return res.status(404).end();
 
   const hash = createHash('sha256').update(token).digest('hex');
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.SUPABASE_SECRET_KEY;
   const select = 'expires_at,mentees(full_name,is_published,christmas_messages(body,remarks),recognition_awards(title,citation))';
   const r = await fetch(`${process.env.SUPABASE_URL}/rest/v1/access_tokens?token_hash=eq.${hash}&revoked_at=is.null&select=${select}`,
-    { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+    { headers: { apikey: key } });
   if (!r.ok) return res.status(502).end();
 
   const [row] = await r.json();
