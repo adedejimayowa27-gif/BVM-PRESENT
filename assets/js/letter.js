@@ -12,6 +12,7 @@ function render({ name, message, remarks }) {
   const has = Boolean(message?.trim());
   $('l-name').textContent = name;
   $('l-body').textContent = has ? message : 'Your letter is still being written. Please check back soon, or ask Mayorcity about it.';
+  $('l-body').classList.toggle('long', (message?.length ?? 0) > 700);
   $('l-extra').textContent = remarks ?? '';
   $('l-extra').hidden = !has || !remarks?.trim();
   for (const id of ['l-close', 'pdf', 'print']) $(id).hidden = !has;
