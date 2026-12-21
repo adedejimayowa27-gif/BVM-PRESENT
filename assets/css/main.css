@@ -1,0 +1,8 @@
+:root{--forest:#0c2a20;--emerald:#14503b;--gold:#d8c08a;--ivory:#f8f4e8;--ink:#1d2b24}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;padding:2rem 1rem;background:radial-gradient(circle at 50% 0,var(--emerald),var(--forest) 70%);color:var(--ivory);font:1rem/1.6 Figtree,system-ui,sans-serif}
+header,main{max-width:40rem;margin:0 auto 2rem;text-align:center}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.25}
+header p{margin:0;color:var(--gold);font:italic 1.3rem "EB Garamond",Georgia,serif}
+button{background:var(--gold);color:var(--forest);border:0;border-radius:2px;padding:.8rem 1.6rem;font:600 1rem Figtree,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
