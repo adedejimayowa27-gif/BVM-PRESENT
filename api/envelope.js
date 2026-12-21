@@ -4,7 +4,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).end();
   const token = req.body?.token;
-  if (typeof token !== 'string' || !/^[A-Za-z0-9_-]{32,128}$/.test(token)) return res.status(404).end();
+  if (typeof token !== 'string' || !/^[A-Za-z0-9_-]{10,128}$/.test(token)) return res.status(404).end();
 
   const hash = createHash('sha256').update(token).digest('hex');
   const key = process.env.SUPABASE_SECRET_KEY;
