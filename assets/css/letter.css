@@ -1,21 +1,28 @@
+#letter-view,#award-view{max-width:66rem}
 .intro,.actions{max-width:42rem;margin:0 auto 1.5rem;text-align:center}
 .intro h2{margin:0;font-size:1.35rem}.intro p{color:var(--gold);font:italic 1.2rem "EB Garamond",serif}
-.paper{text-align:left;max-width:42rem;margin:0 auto 2rem;padding:clamp(2rem,8vw,4.5rem) clamp(1.4rem,8vw,4.5rem);color:var(--forest);background:radial-gradient(#a88a4d14 1px,transparent 1px) 0 0/5px 5px,linear-gradient(160deg,#fdfaf0,#f5eedc);outline:1px solid var(--muted-gold);outline-offset:-10px;box-shadow:0 30px 60px #0009;font:1.2rem/1.75 "EB Garamond",Georgia,serif;overflow-wrap:anywhere;animation:mc-unfold var(--slow) var(--ease) both}
-.head{text-align:center;display:flex;flex-direction:column;line-height:1.5;margin-bottom:2rem}
-.head b{font:400 2rem Marcellus,serif}.head span{color:#7d6430;font-size:.95rem;letter-spacing:.06em}
-.head::after{content:"◆";color:var(--muted-gold);font-size:.7rem;margin:1rem auto 0;width:12rem;background:linear-gradient(90deg,transparent,#a88a4d 40%,transparent 41% 59%,#a88a4d 60%,transparent)}
-.dear strong{font:italic 400 1.5rem "EB Garamond",serif;border-bottom:1px solid var(--muted-gold)}
-.body,.extra{white-space:pre-wrap}
-.close{margin-top:2.5rem;font-style:italic}.close p{margin:0}.close b{display:inline-block;font:400 1.8rem Marcellus,serif;color:#7d6430;border-bottom:1px solid var(--muted-gold)}
-.extra{margin-top:2rem;padding:1rem 1.25rem;border-left:3px solid var(--muted-gold);background:#a88a4d17;font-style:italic}
 .actions button{margin:.35rem}.actions .quiet{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .actions .link{background:none;color:var(--ivory);text-decoration:underline;font-weight:400}
-@keyframes mc-unfold{from{opacity:0;transform:translateY(32px) scaleY(.94)}}
+.paper{container-type:inline-size;position:relative;aspect-ratio:297/210;margin:0 auto 1.5rem;display:grid;grid-template-columns:31% 1fr;align-content:center;text-align:left;color:var(--forest);background:#fbf6e8;box-shadow:0 30px 60px #000a;overflow-wrap:anywhere;font-family:"EB Garamond",Georgia,serif;animation:mc-unfold var(--slow) var(--ease) both}
+.paper>*{grid-column:2;margin:0;padding:0 8% 0 7%}
+.paper::after{content:"";position:absolute;inset:2.2% 2% 2.2% 33%;border:1px solid var(--muted-gold);outline:3px double var(--muted-gold);outline-offset:3px;pointer-events:none}
+.paper .head{grid-column:auto;position:absolute;inset:0 auto 0 0;width:31%;padding:0 2%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2cqw;background:radial-gradient(circle at 50% 30%,#1c6b4d,#0a241b 75%);color:var(--gold);border-right:.8cqw solid #c5a35e;font-size:1.5cqw;letter-spacing:.1em}
+.head::before{content:"M";display:grid;place-items:center;width:10cqw;height:10cqw;margin-bottom:2cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbecc0,#a88a4d);box-shadow:0 0 0 .4cqw #0a241b,0 0 0 .55cqw var(--gold);color:var(--forest);font:5.5cqw Marcellus,serif;letter-spacing:0}
+.head b{font:400 3.6cqw Marcellus,serif;color:#f6e7bb}.head::after{content:"❖";font-size:2.4cqw}
+.paper .dear{font-size:2.3cqw;margin-bottom:1.5cqw}.dear strong{font:italic 400 4.4cqw/1.2 "EB Garamond",serif;color:#7d6026}
+.body,.extra{white-space:pre-wrap;font-size:2.1cqw;line-height:1.55}
+.body.long{font-size:1.65cqw}
+.paper .close{margin-top:2cqw;font:italic 2cqw "EB Garamond",serif}.close p{margin:0}.close b{font:400 3.4cqw Marcellus,serif;color:#7d6026}
+.paper .extra{margin-top:1.5cqw;font-style:italic;font-size:1.7cqw;color:#5d6b60}
+.view{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#06160f;overflow:hidden}
+.view>article{position:absolute;left:50%;top:50%;width:900px;margin:0;animation:none!important}.view>article *{animation:none!important}
+.view button{position:absolute;top:env(safe-area-inset-top,0);right:0;z-index:9}
+@keyframes mc-unfold{from{opacity:0;transform:translateY(32px)}}
 @media print{
-@page{size:A4;margin:16mm}
+@page{size:A4 landscape;margin:0}
 html,body{background:#fff!important;min-height:0!important;padding:0!important}
-.dust,.intro,.actions,body>header,#welcome,#loading{display:none!important}
-.paper{max-width:none;margin:0;padding:8mm;box-shadow:none;outline:0;background:#fff;animation:none;font-size:12.5pt}
-.head,.close,.extra{break-inside:avoid}
+.dust,.intro,.actions,body>header,#welcome,#loading,#closing,.view{display:none!important}
+main{max-width:none!important;margin:0!important}
+.paper{width:297mm;min-height:209mm;margin:0;box-shadow:none;animation:none}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
