@@ -11,6 +11,8 @@ const say = (text) => { $('status').textContent = text; };
 async function show(db) {
   if (!(await isAdmin(db))) { await signOut(db); return say('This account is not an administrator.'); }
   $('login').hidden = true; $('dash').hidden = false; say('');
+  const { initDashboard } = await import('./dashboard.js');
+  initDashboard(db);
 }
 async function start() {
   try {
