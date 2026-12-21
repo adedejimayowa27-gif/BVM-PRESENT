@@ -66,3 +66,56 @@ export async function savePdf({ name, message, remarks }) {
   }
   doc.save(`Mayorcity-Christmas-Letter-${name.replace(/[^\p{L}\p{N}]+/gu, '-')}.pdf`);
 }
+
+export async function saveCertificate({ name, award, citation }) {
+  await loadLib();
+  const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' });
+  await font(doc, 'EBGaramond-Regular.ttf', 'normal');
+  await font(doc, 'EBGaramond-Italic.ttf', 'italic');
+  const clean = (t) => String(t).normalize('NFC').replace(/\r/g, '').replace(/\t/g, ' ');
+  const frame = () => {
+    doc.setFillColor('#fbf7ea').rect(0, 0, 297, 210, 'F');
+    doc.setDrawColor('#14503b').setLineWidth(1.2).rect(8, 8, 281, 194);
+    doc.setDrawColor(GOLD).setLineWidth(0.5).rect(11.5, 11.5, 274, 187);
+    for (const [x, y, dx, dy] of [[15, 15, 1, 1], [282, 15, -1, 1], [15, 195, 1, -1], [282, 195, -1, -1]]) {
+      doc.setLineWidth(1).line(x, y, x + 16 * dx, y).line(x, y, x, y + 16 * dy);
+    }
+      doc.setDrawColor(GOLD).setLineWidth(0.3).line(30, 184, 267, 184);
+    doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(GOLD);
+    doc.text('PRESENTED BY MAYORCITY', 30, 190);
+    doc.text('CHRISTMAS 2026', 267, 190, { align: 'right' });
+  };
+  let y;
+  // Centred text that shrinks to fit one line
+  const line = (text, at, size, color = GREEN, face = 'garamond', style = 'normal') => {
+    doc.setFont(face, style).setFontSize(size).setTextColor(color);
+    const width = doc.getTextWidth(clean(text));
+    if (width > 240) doc.setFontSize(size * 240 / width);
+    doc.text(clean(text), 148.5, at, { align: 'center' });
+  };
+  frame();
+  line('MAYORCITY PRESENTS', 25, 10, GOLD, 'helvetica');
+  line('THE BETTER VERSION OF MAYORCITY', 35, 23);
+  line('2026 END-OF-YEAR RECOGNITION', 43, 10, GOLD, 'helvetica');
+  line('PROUDLY PRESENTED TO', 55, 9, GOLD, 'helvetica');
+  line(name, 70, 36, GREEN, 'garamond', 'italic');
+  doc.setFillColor(GREEN).rect(30, 77, 237, 20, 'F');
+  line('A BETTER VERSION OF MAYORCITY', 90, 28, '#d8c08a');
+  line(award, 109, 18, GOLD);
+
+  // Largest size (down to 10pt) at which the citation fits; otherwise continue on page two
+  let size = 15;
+  let lines;
+  for (; ; size -= 1) {
+    doc.setFont('garamond', 'normal').setFontSize(size);
+    lines = clean(citation).split('\n').flatMap((p) => (p ? doc.splitTextToSize(p, 220) : ['']));
+    if (lines.length * size * 0.5 <= 62 || size === 10) break;
+  }
+  y = 119;
+  for (const text of lines) {
+    if (y > 180) { doc.addPage(); frame(); line('A BETTER VERSION OF MAYORCITY', 28, 20); line(name, 39, 16); y = 54; }
+    line(text, y, size);
+    y += size * 0.5;
+  }
+  doc.save(`Mayorcity-Recognition-${name.replace(/[^\p{L}\p{N}]+/gu, '-')}.pdf`);
+}
