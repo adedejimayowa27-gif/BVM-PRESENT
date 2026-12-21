@@ -1,2 +1,1 @@
-.envelope{padding:3rem 1.5rem;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;background:linear-gradient(160deg,#17583f,#0f3a2b);box-shadow:0 30px 60px #0007}
-.seal{display:inline-grid;place-items:center;width:5.5rem;height:5.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0deb0,#a88a4d);color:var(--forest);font:2.6rem Marcellus,serif;box-shadow:0 6px 14px #0008}
+/* Reserved for a later build stage. Tokens live in main.css. */
