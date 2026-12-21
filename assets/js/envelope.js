@@ -75,7 +75,7 @@ export async function initEnvelope() {
   $('replay').onclick = replay;
   // Prompt 3 integration: listen for "mc:explore", call preventDefault(), show the letter.
   $('explore').onclick = () => {
-    const unhandled = dispatchEvent(new CustomEvent('mc:explore', { cancelable: true, detail: { token, name: data.name } }));
+    const unhandled = dispatchEvent(new CustomEvent('mc:explore', { cancelable: true, detail: { token, ...data } }));
     if (unhandled) $('note').textContent = 'Your Christmas letter is still being prepared. Keep your link to return.';
   };
 }
