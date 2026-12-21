@@ -3,11 +3,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Figtree:wght@400;600&family=Marcellus&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/dashboard.css"></head><body>
-<header><h1>Administrator</h1><p>The Better Version of Mayorcity</p></header>
+<header><h1>MAYORCITY CHRISTMAS CONTROL CENTRE</h1><p>Christmas 2026</p><p>The Better Version of Mayorcity</p></header>
 <main class="panel">
 <form id="login" method="post"><label>Email<input name="email" type="email" required autocomplete="username"></label>
-<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
-<button>Sign in</button></form>
-<section id="dash" hidden><p>You are signed in as an administrator.</p><button id="logout">Sign out</button></section>
-<p id="status" role="status"></p>
-</main><script type="module" src="/assets/js/auth.js"></script></body></html>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<section id="dash" hidden><p>Welcome back, Mayorcity. <button id="logout">Sign out</button></p>
+<div id="stats" class="stats"></div>
+<form id="present" class="box"><h2>PREPARE A CHRISTMAS PRESENT</h2><input type="hidden" name="id">
+<label>Mentee’s full name<input name="name"></label><label>Personal Christmas message<textarea name="message" rows="8"></textarea></label><label>Additional personal remarks (optional)<textarea name="remarks" rows="3"></textarea></label><label>Individual award title<input name="title"></label><label>Recognition citation<textarea name="citation" rows="5"></textarea></label>
+<button value="draft">Save</button> <button type="button" id="preview">Preview</button> <button value="publish">Publish</button> <button type="reset">Clear form</button></form>
+<div class="box"><h2>Bulk import</h2><button id="template">Download template</button>
+<label>Upload a CSV or Excel file<input id="file" type="file" accept=".csv,.xlsx,.xls"></label>
+<div id="report"></div><button id="confirm" hidden>Import ready records</button></div>
+<div class="box"><h2>Mentees</h2><label>Search by name<input id="search" type="search"></label>
+<label>Status<select id="filter"><option value="">All</option><option>draft</option><option>published</option><option>sent</option><option>revoked</option></select></label>
+<label>Sort<select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
+<table><tbody id="rows"></tbody></table></div>
+<dialog id="share"><label>Edit your message<textarea id="wa" rows="10"></textarea></label><p>WhatsApp opens next. You press send there.</p><button id="wa-go">Open WhatsApp</button> <button id="wa-close">Cancel</button></dialog>
+</section><p id="status" role="status"></p></main>
+<script type="module" src="/assets/js/auth.js"></script></body></html>
