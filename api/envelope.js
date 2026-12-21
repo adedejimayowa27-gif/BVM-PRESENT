@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
 
   const hash = createHash('sha256').update(token).digest('hex');
   const key = process.env.SUPABASE_SECRET_KEY;
-  const select = 'expires_at,mentees(full_name,is_published)';
+  const select = 'expires_at,mentees(full_name,is_published,christmas_messages(body,remarks))';
   const r = await fetch(`${process.env.SUPABASE_URL}/rest/v1/access_tokens?token_hash=eq.${hash}&revoked_at=is.null&select=${select}`,
     { headers: { apikey: key } });
   if (!r.ok) return res.status(502).end();
@@ -17,5 +17,6 @@ module.exports = async (req, res) => {
   const m = row?.mentees;
   const expired = row?.expires_at && new Date(row.expires_at) < new Date();
   if (!m?.is_published || expired) return res.status(404).end();
-  res.status(200).json({ name: m.full_name, published: true });
+  res.status(200).json({ name: m.full_name, published: true,
+    message: m.christmas_messages?.body ?? null, remarks: m.christmas_messages?.remarks ?? null });
 };
