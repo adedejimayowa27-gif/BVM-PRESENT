@@ -1,8 +1,13 @@
-:root{--forest:#0c2a20;--emerald:#14503b;--gold:#d8c08a;--ivory:#f8f4e8;--ink:#1d2b24}
+:root{--forest:#0c2a20;--emerald:#14503b;--gold:#d8c08a;--ivory:#f8f4e8;--ink:#1d2b24;--cream:#efe6d0;--muted-gold:#a88a4d;
+--ease:cubic-bezier(.22,.61,.36,1);--fast:.18s;--medium:.45s;--slow:.9s}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;padding:2rem 1rem;background:radial-gradient(circle at 50% 0,var(--emerald),var(--forest) 70%);color:var(--ivory);font:1rem/1.6 Figtree,system-ui,sans-serif}
+body{margin:0;min-height:100vh;padding:max(2rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));min-height:100dvh;background:radial-gradient(circle at 50% 0,var(--emerald),var(--forest) 70%);color:var(--ivory);font:1rem/1.6 Figtree,system-ui,sans-serif}
 header,main{max-width:40rem;margin:0 auto 2rem;text-align:center}
-h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(1.5rem,6vw,2.4rem)}h1,h2{overflow-wrap:break-word;font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.25}
 header p{margin:0;color:var(--gold);font:italic 1.3rem "EB Garamond",Georgia,serif}
-button{background:var(--gold);color:var(--forest);border:0;border-radius:2px;padding:.8rem 1.6rem;font:600 1rem Figtree,sans-serif;cursor:pointer}
+button{background:var(--gold);color:var(--forest);border:0;border-radius:2px;padding:.8rem 1.6rem;font:600 1rem Figtree,sans-serif;cursor:pointer;min-height:48px;transition:filter var(--fast) var(--ease)}button:hover{filter:brightness(1.08)}
 :focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+.card{padding:2.5rem 1.25rem;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;background:linear-gradient(160deg,#17583f,#0f3a2b);box-shadow:0 30px 60px #0007}
+.seal{display:inline-grid;place-items:center;width:5.5rem;height:5.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0deb0,var(--muted-gold));color:var(--forest);font:2.6rem Marcellus,serif;box-shadow:0 6px 14px #0008}
+/* Animation convention: name keyframes mc-*, time them with the tokens above */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
