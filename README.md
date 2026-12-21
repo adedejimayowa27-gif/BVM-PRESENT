@@ -15,3 +15,11 @@ No build step (framework preset: Other). Create publishable and secret keys unde
 
 ## Deployment notes
 No build step (framework preset: Other). Create publishable and secret keys under Supabase Settings > API Keys. `.env` files are git-ignored.
+
+## Operating the platform
+1. Once only: run `database/migration-dashboard.sql` in the Supabase SQL Editor.
+2. Sign in at `/admin.html`.
+3. Add mentees one by one, or download the template, fill it and upload it. Imports are saved as drafts.
+4. Preview each present, then Publish.
+5. Use Copy link or WhatsApp, send it, then Mark sent.
+6. Revoke stops a link. New link replaces it.
