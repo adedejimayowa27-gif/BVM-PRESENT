@@ -4,9 +4,23 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/envelope.css"><link rel="stylesheet" href="/assets/css/letter.css"><link rel="stylesheet" href="/assets/css/award.css">
 </head><body>
-<header><h1>Mayorcity’s Christmas Presents &amp; End-of-Year Recognition</h1>
-<p>The Better Version of Mayorcity</p><p>2026 Edition</p></header>
-<main class="card"><span class="seal" aria-hidden="true">M</span>
-<h2>A Christmas present is being prepared</h2>
-<p>Your personal envelope will arrive as a private link from Mayorcity.</p></main>
+<div class="dust" id="dust" aria-hidden="true"></div>
+<header><h1>MAYORCITY</h1><p>Christmas Presents &amp; End-of-Year Recognition</p><p>2026 Edition</p><p>The Better Version of Mayorcity</p></header>
+<p id="loading" class="center" role="status">Finding your present…</p>
+<main id="missing" class="card" hidden><h2 id="missing-title"></h2><p id="missing-text"></p></main>
+<main id="welcome" hidden>
+<div class="greeting"><p>Dear <span data-name></span>,</p><p>Something special has been prepared for you this Christmas.</p><p>A little appreciation, a reminder of your journey and a recognition of the person you are becoming.</p><p>Your present is waiting.</p></div>
+<p class="prompt">YOUR CHRISTMAS PRESENT IS WAITING. OPEN YOUR ENVELOPE.</p>
+<div class="stage" id="stage"><div class="float"><div class="env" id="env">
+<div class="back"></div>
+<div class="note" aria-hidden="true"><b>MAYORCITY</b><span>A Christmas letter for</span><span data-name></span></div>
+<div class="pocket"></div>
+<div class="front"><b>MAYORCITY</b><span>CHRISTMAS PRESENTS</span><small>PREPARED EXCLUSIVELY FOR</small><strong data-name></strong><span>2026</span></div>
+<div class="flap"></div>
+<button class="wax" id="seal" aria-label="Open your envelope"><i>M</i><i aria-hidden="true">M</i></button>
+<div class="sparks" id="sparks" aria-hidden="true"></div>
+</div></div></div>
+<div id="ready" class="ready" hidden><h2 tabindex="-1">YOUR PRESENT IS READY.</h2><button id="explore">EXPLORE YOUR PRESENT</button><button id="replay" class="quiet">Replay the opening</button><p id="note" role="status"></p></div>
+</main>
+<noscript><p class="center">Please turn on JavaScript to open your present.</p></noscript>
 <script type="module" src="/assets/js/main.js"></script></body></html>
