@@ -1,3 +1,12 @@
-/* Reserved for a later build stage. Tokens live in main.css. */
-.panel label{display:block;text-align:left;margin-bottom:1rem}
-.panel input{display:block;width:100%;min-height:48px;padding:.7rem;background:var(--ivory);border:1px solid var(--gold);font:inherit;font-size:1rem}
+.panel{max-width:62rem}
+.panel label{display:block;text-align:left;margin-bottom:1rem;font-weight:600}
+.panel input,.panel textarea,.panel select{display:block;width:100%;min-height:48px;padding:.7rem;background:#fff;color:var(--ink);border:1px solid var(--muted-gold);font:400 1rem Figtree,sans-serif}
+.box,dialog{background:var(--ivory);color:var(--ink);padding:1.25rem;margin:1.5rem 0;text-align:left;box-shadow:0 14px 30px #0006;border-top:4px solid var(--muted-gold)}
+dialog{width:min(92vw,32rem)}
+.panel button{margin:.2rem}.box button,dialog button{background:var(--emerald);color:var(--ivory)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
+.stats div{background:var(--cream);color:var(--forest);padding:1rem}.stats b{display:block;font:2rem Marcellus,serif}
+table{width:100%;border-collapse:collapse}td{padding:.6rem .3rem;border-bottom:1px solid #a88a4d55;vertical-align:top;overflow-wrap:anywhere}
+td button{font-size:.85rem;padding:.4rem .7rem}
+.panel #status{position:sticky;bottom:0;background:var(--forest);color:var(--ivory);padding:.5rem}.panel #status:empty{display:none}
+@media (max-width:700px){tr,td{display:block}tr{border-bottom:2px solid var(--muted-gold)}td{border:0}}
