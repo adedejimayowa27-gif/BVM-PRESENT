@@ -12,6 +12,8 @@
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:2rem}
 .cert>*{animation:mc-reveal var(--slow) var(--ease) .3s both}
 .cert>.who{animation-delay:.7s}.cert>.identity{animation-delay:1s}.cert>.award-title,.cert>.cite{animation-delay:1.4s}
+#closing>*{animation:mc-reveal var(--slow) var(--ease) .4s both}
+@media (prefers-reduced-motion:reduce){#closing>*{animation:none}}
 .thanks{margin:2rem 0 1rem;font:italic 1.25rem/1.6 "EB Garamond",serif}
 @keyframes mc-reveal{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.cert,.cert>*{animation:none!important}}
