@@ -9,3 +9,9 @@ The Better Version of Mayorcity, 2026 Edition.
 4. Local run: `npx vercel dev`.
 
 Recipient links: `https://your-site/#t=TOKEN`. Only the SHA-256 hash of TOKEN is stored.
+
+## Deployment notes
+No build step (framework preset: Other). Create publishable and secret keys under Supabase Settings > API Keys. `.env` files are git-ignored.
+
+## Deployment notes
+No build step (framework preset: Other). Create publishable and secret keys under Supabase Settings > API Keys. `.env` files are git-ignored.
