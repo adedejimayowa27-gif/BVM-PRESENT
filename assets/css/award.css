@@ -1,1 +1,27 @@
-/* Reserved for a later build stage. Tokens live in main.css. */
+#award-view{max-width:56rem}
+.cert{position:relative;max-width:56rem;margin:0 auto 2rem;padding:clamp(2.2rem,7vw,3.5rem) clamp(1.4rem,6vw,4rem);background:#fbf7ea;color:var(--forest);text-align:center;border:3px solid var(--emerald);outline:2px solid var(--muted-gold);outline-offset:-10px;box-shadow:0 30px 60px #0009;overflow-wrap:anywhere;animation:mc-reveal var(--slow) var(--ease) both}
+.cert::before,.cert::after{content:"";position:absolute;width:3rem;height:3rem;border:3px double var(--muted-gold)}
+.cert::before{top:16px;left:16px;border-width:6px 0 0 6px}.cert::after{right:16px;bottom:16px;border-width:0 6px 6px 0}
+.cert p{margin:.2rem 0}.cert .sans{font:600 .8rem/1.6 Figtree,sans-serif;letter-spacing:.08em;color:#6f5a2a}
+.cert .gap{margin-top:1.5rem}
+.title{font:400 clamp(1.15rem,4.5vw,1.9rem)/1.3 Marcellus,serif}
+.who{font:italic 400 clamp(2rem,8vw,3.2rem)/1.15 "EB Garamond",serif;border-bottom:1px solid var(--muted-gold);padding-bottom:.4rem}
+.cert .identity{margin:1.25rem 0;padding:.9rem .5rem;background:var(--forest);color:var(--gold);border-block:4px double var(--muted-gold);font:400 clamp(1.35rem,5.5vw,2.3rem)/1.25 Marcellus,serif}
+.award-title{font:400 1.35rem Marcellus,serif;color:#6f5a2a}
+.cite{white-space:pre-wrap;max-width:40rem;margin-inline:auto!important;font:1.15rem/1.65 "EB Garamond",serif}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:2rem}
+.cert>*{animation:mc-reveal var(--slow) var(--ease) .3s both}
+.cert>.who{animation-delay:.7s}.cert>.identity{animation-delay:1s}.cert>.award-title,.cert>.cite{animation-delay:1.4s}
+.thanks{margin:2rem 0 1rem;font:italic 1.25rem/1.6 "EB Garamond",serif}
+@keyframes mc-reveal{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.cert,.cert>*{animation:none!important}}
+@media print{
+main#award-view{max-width:none;margin:0}
+@page cert{size:A4 landscape;margin:8mm}
+#closing{display:none!important}
+.cert{display:flex;flex-direction:column;justify-content:center;min-height:186mm;box-sizing:border-box;page:cert;max-width:none;margin:0;padding:9mm 16mm;box-shadow:none;animation:none}
+.cert>*{animation:none}
+.cert p{margin:0}.cert .gap{margin-top:3mm}.title{font-size:19pt}.who{font-size:30pt}
+.cert .identity{margin:3mm 0;padding:2.5mm;font-size:23pt}.award-title{font-size:15pt}
+.cite{font-size:12pt;line-height:1.4;max-width:230mm}.cite.long{font-size:10pt}.foot{margin-top:5mm}
+}
