@@ -42,3 +42,13 @@ main{max-width:none!important;margin:0!important}
 .close b{font:600 3cqw Cinzel,serif;letter-spacing:.16em;border:0;padding-bottom:1.6cqw;background:linear-gradient(110deg,#6f5420,#b08d45 40%,#8a6a2b 70%,#c6a45a);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
 .close b::after{content:"";position:absolute;left:0;right:-12cqw;bottom:0;height:1.4cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 11C25 11 30 2 48 3S70 12 90 8 112 2 120 4' fill='none' stroke='%23b0904f' stroke-width='1.3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 @media print{.paper::before{display:block}}
+/* ---- Spacing fix: room inside the frame, tidy heading and note ---- */
+.paper{padding-block:8.5cqw}
+.paper>*{padding:0 10% 0 9%}
+.paper .orn{width:6.5cqw}.paper .orn.tl,.paper .orn.tr{top:2.2%}.paper .orn.bl,.paper .orn.br{bottom:2.2%}
+.paper .dear{margin-top:0;margin-bottom:2cqw}
+.dear strong{font-size:4.6cqw;margin-top:.9cqw;overflow-wrap:anywhere}
+.body{font-size:2cqw;line-height:1.65}.body.mid{font-size:1.8cqw}.body.long{font-size:1.55cqw}
+.paper .close{margin-top:3cqw}
+.paper .extra{position:relative;margin:3cqw 10% 0 9%;padding:1.4cqw 2cqw 1.4cqw 2.4cqw;border-left:.35cqw solid #b0904f;background:linear-gradient(90deg,#b0904f1f,transparent);border-radius:0 1cqw 1cqw 0;font:italic 1.8cqw/1.6 "EB Garamond",serif;color:#44564b}
+.extra::before{content:"A PERSONAL NOTE";display:block;margin-bottom:.6cqw;font:600 1.1cqw Figtree,sans-serif;font-style:normal;letter-spacing:.3em;color:#8a6d2f}
