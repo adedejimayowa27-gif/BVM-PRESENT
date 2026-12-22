@@ -1,3 +1,4 @@
+import { tilt } from './motion.js';
 const $ = (id) => document.getElementById(id);
 const STEPS = [['lift', 0], ['break', 500], ['unfold', 1100], ['rise', 2000], ['done', 3600]];
 let timers = [];
@@ -22,6 +23,7 @@ function open() {
   if (busy) return;
   busy = true;
   $('seal').disabled = true;
+  $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   timers = STEPS.map(([name, ms]) => setTimeout(() => {
     $('stage').classList.add(name);
@@ -70,7 +72,12 @@ export async function initEnvelope() {
     return fail('Your present is taking a moment.', 'Check your connection, then refresh this page.');
   }
   document.querySelectorAll('[data-name]').forEach((el) => { el.textContent = data.name; });
-  scatter($('sparks'), 14);
+  for (const dot of Array.from({ length: 30 }, () => $('sparks').appendChild(document.createElement('span')))) {
+    const a = Math.random() * 6.283, d = 40 + Math.random() * 120;
+    dot.style.setProperty('--dx', `${Math.cos(a) * d}px`); dot.style.setProperty('--dy', `${Math.sin(a) * d - 40}px`);
+    dot.style.setProperty('--d', `${(Math.random() * -8).toFixed(1)}s`);
+  }
+  tilt($('stage')); document.body.dataset.step = 1;
   $('loading').hidden = true;
   $('welcome').hidden = false;
   $('env').onclick = open;
