@@ -50,3 +50,26 @@
 @keyframes mc-drift{to{transform:translateY(-34px);opacity:.8}}
 @keyframes mc-burst{15%{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
 @media (prefers-reduced-motion:reduce){.float,.wax,.wax::after,.dust span,.sparks span,.greeting p,.prompt{animation:none!important}}
+/* ---- Landing polish ---- */
+:root{--foil:linear-gradient(110deg,#8a6a2b 0%,#ecd99d 22%,#b08d45 40%,#fbefc6 58%,#9a7836 78%,#e8d08e 100%)}
+.lights{position:fixed;inset:0 0 auto;height:56px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 8Q12.5 60 25 8T50 8T75 8T100 8' fill='none' stroke='%23b0904f' stroke-width='.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.lights span{position:absolute;left:var(--x);top:var(--y);width:9px;height:12px;margin:0 0 0 -4px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:mc-twinkle 2.5s var(--d) ease-in-out infinite alternate}
+.dust span{left:var(--x);top:-4vh;width:var(--s);height:var(--s);opacity:.55;animation:mc-fall var(--t) var(--d) linear infinite}
+.mark{margin:.5rem 0 .2rem;font:600 clamp(2.2rem,11vw,4.4rem)/1 Cinzel,Marcellus,serif;letter-spacing:.14em;padding-left:.14em;background:var(--foil) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mc-foil 7s ease-in-out infinite alternate,mc-rise 1.2s var(--ease) both}
+.eyebrow{position:relative;padding-bottom:1.4rem}
+.eyebrow::after,.greeting p:first-child::after{content:"";display:block;width:min(14rem,60%);height:9px;margin:.9rem auto 0;background:linear-gradient(90deg,transparent,#c5a35e 30%,transparent 31% 69%,#c5a35e 70%,transparent) center/100% 1px no-repeat,radial-gradient(circle,#e3cb92 0 3px,transparent 4px) center/9px 9px no-repeat}
+.greeting{font-size:1.25rem}
+.greeting p:first-child{font:600 .72rem Figtree,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#e3cb92b8}
+.greeting [data-name]{display:block;margin-top:.4rem;font:italic 400 clamp(2.6rem,12vw,4.6rem)/1.1 "EB Garamond",serif;letter-spacing:0;text-transform:none;background:var(--foil) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mc-foil 8s ease-in-out infinite alternate}
+.greeting [data-name]::after{content:","}
+.stage::before{content:"";position:absolute;left:50%;top:60%;width:130%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(227,203,146,.28),transparent 58%),conic-gradient(from 0deg,transparent,rgba(227,203,146,.14),transparent 30%,rgba(227,203,146,.1),transparent 60%);animation:mc-spin 30s linear infinite}
+.stage{position:relative}
+.env{filter:drop-shadow(0 40px 36px #000c) drop-shadow(0 0 40px rgba(227,203,146,.12))}
+#loading{font:italic 1.4rem "EB Garamond",serif;color:var(--gold);animation:mc-twinkle 1.4s ease-in-out infinite alternate}
+@keyframes mc-fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(30px,108vh,0)}}
+@keyframes mc-twinkle{from{opacity:.45}to{opacity:1}}
+@keyframes mc-foil{to{background-position:100% 0}}
+@keyframes mc-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lights span,.mark,.greeting [data-name],.stage::before,#loading{animation:none!important}}
+body{padding-top:max(3.6rem,env(safe-area-inset-top))}
+.lights{transition:opacity var(--medium)}body:not([data-step="1"]) .lights{opacity:0}
