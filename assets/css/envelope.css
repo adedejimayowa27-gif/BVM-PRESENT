@@ -1,42 +1,52 @@
-body{overflow-x:hidden}
-.center,.greeting,.prompt,.ready{max-width:34rem;margin:0 auto 1.25rem;text-align:center;overflow-wrap:anywhere}
-.greeting{font:1.2rem/1.6 "EB Garamond",Georgia,serif}
-.prompt{color:var(--gold);font-weight:600}
+.eyebrow{display:flex;flex-direction:column;gap:.3rem;margin-bottom:1.5rem}
+.eyebrow span{font:600 .65rem Figtree,sans-serif;letter-spacing:.2em;color:#e3cb92b8}
+.eyebrow em{font:italic 1.35rem "EB Garamond",serif;color:var(--gold)}
+.greeting{max-width:32rem;margin:0 auto 1.5rem;text-align:center;font:1.2rem/1.6 "EB Garamond",Georgia,serif;color:#f8f3e6cc}
+.greeting p{margin:0 0 .8rem;animation:mc-rise 1s var(--ease) both}
+.greeting p:first-child{font:italic 400 clamp(2.2rem,10vw,3.6rem)/1.1 "EB Garamond",serif;color:var(--ivory);overflow-wrap:anywhere}
+.greeting p:nth-child(2){animation-delay:.25s}.greeting p:nth-child(3){animation-delay:.45s}.greeting p:nth-child(4){animation-delay:.65s;color:var(--gold)}
+.prompt{display:table;margin:0 auto 1rem;padding:.6rem 1.2rem;border:1px solid var(--line);border-radius:99px;background:var(--glass);color:var(--gold);font:600 .68rem Figtree,sans-serif;letter-spacing:.16em;animation:mc-rise 1s var(--ease) .9s both}
 .dust{position:fixed;inset:0;pointer-events:none;z-index:-1}
-.dust span,.sparks span{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px 2px #d8c08a66}
-.dust span{opacity:.35;animation:mc-drift 9s var(--d) ease-in-out infinite alternate}
-.stage{width:min(100%,27rem);margin:0 auto 1.5rem;padding-top:min(46%,12.4rem)}
-.float{animation:mc-float 5s ease-in-out infinite}
-.env{position:relative;aspect-ratio:1/1;container-type:inline-size;perspective:1000px;cursor:pointer;transition:transform var(--medium) var(--ease);filter:drop-shadow(0 22px 26px #0009)}
+.dust span,.sparks span{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#f6e7bb;box-shadow:0 0 10px 2px #e3cb9288}
+.dust span{opacity:.4;animation:mc-drift 11s var(--d) ease-in-out infinite alternate}
+.stage{width:min(100%,27rem);margin:0 auto 1.5rem;padding-top:min(34%,9rem);perspective:1100px}
+.float{animation:mc-float 6s ease-in-out infinite}
+.env{position:relative;aspect-ratio:1/1;container-type:inline-size;perspective:1000px;cursor:pointer;transform:translateY(var(--lift,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform var(--medium) var(--ease);filter:drop-shadow(0 30px 40px #000a)}
 .back,.pocket,.flap,.front,.note{position:absolute}
-.back{inset:0;background:#092219;border:2px solid var(--gold)}
-.pocket{inset:0;z-index:3;clip-path:polygon(0 24%,50% 55%,100% 24%,100% 100%,0 100%);background:linear-gradient(35deg,#0e3a2a 25%,transparent 25.3%),linear-gradient(-35deg,#0e3a2a 25%,transparent 25.3%),linear-gradient(#1a6248,#11442f);border-bottom:5px double var(--gold)}
+.back{inset:0;background:#082018;border:2px solid #c5a35e;border-radius:6px}
+.pocket{inset:0;z-index:3;clip-path:polygon(0 24%,50% 55%,100% 24%,100% 100%,0 100%);background:linear-gradient(35deg,#0b3425 25%,transparent 25.3%),linear-gradient(-35deg,#0b3425 25%,transparent 25.3%),linear-gradient(#1b6a4e,#0f4631);border-bottom:5px double #c5a35e}
 .front{z-index:3;inset:57% 6% 3%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.3;color:var(--gold);font-size:3.6cqw}
-.front b{font:400 7cqw Marcellus,serif}.front small{font-size:2.8cqw;margin-top:1.5cqw}
-.front strong{font:italic 400 7cqw/1.15 "EB Garamond",serif;color:var(--ivory);overflow-wrap:anywhere}
-.flap{z-index:4;top:0;left:0;width:100%;height:46%;transform-origin:top;transition:transform .9s var(--ease)}
-.flap::before,.flap::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gold)}
-.flap::after{bottom:4px;left:4px;right:4px;background:linear-gradient(#22755a,#15503a)}
-.env .wax{position:absolute;z-index:5;left:50%;top:46%;width:19cqw;height:19cqw;min-width:64px;min-height:64px;padding:0;transform:translate(-50%,-50%);background:none;border-radius:50%;animation:mc-glow 2.8s ease-in-out infinite}
+.front b{font:400 7cqw Marcellus,serif;letter-spacing:.12em}.front small{font-size:2.6cqw;margin-top:1.5cqw;letter-spacing:.18em}
+.front strong{font:italic 400 7.4cqw/1.15 "EB Garamond",serif;color:var(--ivory);overflow-wrap:anywhere}
+.flap{z-index:4;top:0;left:0;width:100%;height:46%;transform-origin:top;transition:transform 1s var(--ease)}
+.flap::before,.flap::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:#c5a35e}
+.flap::after{bottom:4px;left:4px;right:4px;background:linear-gradient(#26805f,#16543d)}
+.env .wax{position:absolute;z-index:5;left:50%;top:46%;width:19cqw;height:19cqw;min-width:64px;min-height:64px;padding:0;transform:translate(-50%,-50%);background:none;box-shadow:none;border-radius:50%;animation:mc-glow 3s ease-in-out infinite}
+.env .wax:hover{transform:translate(-50%,-50%) scale(1.06)}.env .wax:active{transform:translate(-50%,-50%) scale(.94)}
 .env .wax:disabled{cursor:default}
-.wax i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;border:3px double #7d6430;background:radial-gradient(circle at 35% 30%,#f6e7bb,#a88a4d);font:normal 10cqw Marcellus,serif;color:var(--forest);clip-path:polygon(0 0,54% 0,46% 35%,56% 62%,48% 100%,0 100%);transition:transform .8s var(--ease),opacity .8s}
+.wax::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 38%,#fffa 50%,transparent 62%) 150% 0/250% 100%;animation:mc-sheen 3.6s ease-in-out infinite;pointer-events:none}
+.wax i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;border:3px double #7d6430;background:radial-gradient(circle at 35% 30%,#f6e7bb,#a88a4d);font:normal 10cqw Marcellus,serif;color:var(--forest);clip-path:polygon(0 0,54% 0,46% 35%,56% 62%,48% 100%,0 100%);transition:transform .9s var(--ease),opacity .9s}
 .wax i+i{clip-path:polygon(54% 0,100% 0,100% 100%,48% 100%,56% 62%,46% 35%)}
-.note{z-index:2;left:7%;right:7%;top:6%;height:76%;display:flex;flex-direction:column;align-items:center;padding-top:6cqw;gap:1cqw;background:linear-gradient(#fdfaf0,#efe6d0);border:1px solid var(--muted-gold);color:var(--ink);font:italic 5cqw "EB Garamond",serif;text-align:center;overflow-wrap:anywhere;opacity:0;transition:transform 1.5s var(--ease),opacity .3s}
+.note{z-index:2;left:7%;right:7%;top:6%;height:76%;display:flex;flex-direction:column;align-items:center;padding-top:6cqw;gap:1cqw;background:linear-gradient(#fffbee,#efe6d0);border:1px solid #b0904f;border-radius:3px;color:var(--ink);font:italic 5cqw "EB Garamond",serif;text-align:center;overflow-wrap:anywhere;opacity:0;transition:transform 1.6s var(--ease),opacity .3s}
 .note b{font:400 7cqw Marcellus,serif;font-style:normal}
-.sparks{position:absolute;inset:-25% 0 40%;z-index:6;pointer-events:none}
-.sparks span{opacity:0}
+.sparks{position:absolute;left:50%;top:30%;z-index:6;pointer-events:none}
+.sparks span{left:0;top:0;opacity:0}
 .lift .float,.done .float{animation:none}
-.lift .env{transform:translateY(-8px)}
-.env .wax{transition:filter var(--fast)}.lift .wax{animation:none;filter:drop-shadow(0 0 14px #ffe7a6)}
-.break .wax i{opacity:0;transform:translate(-30%,20%) rotate(-18deg)}.break .wax i+i{transform:translate(30%,20%) rotate(18deg)}
+.lift{--lift:-10px}
+.lift .wax{animation:none;filter:drop-shadow(0 0 18px #ffe7a6)}
+.break .wax i{opacity:0;transform:translate(-34%,24%) rotate(-20deg)}.break .wax i+i{transform:translate(34%,24%) rotate(20deg)}
 .break .wax{pointer-events:none}
 .unfold .flap{transform:rotateX(180deg)}
-.rise .flap{z-index:1}.rise .note{opacity:1;transform:translateY(-46%)}
-.done .sparks span{animation:mc-spark 1.8s calc(var(--d)/8) ease-out 2 both}
+.rise .flap{z-index:1}.rise .note{opacity:1;transform:translateY(-38%) rotate(-1.2deg)}
+.done .sparks span{animation:mc-burst 1.6s calc(var(--d)/10) var(--ease) 1 both}
 .reset *{transition:none!important}
-.ready button{margin:.35rem}.ready .quiet{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-@keyframes mc-float{50%{transform:translateY(-7px)}}
-@keyframes mc-glow{50%{filter:drop-shadow(0 0 10px #f3d98e)}}
-@keyframes mc-drift{to{transform:translateY(-28px);opacity:.7}}
-@keyframes mc-spark{30%{opacity:1}to{opacity:0;transform:translateY(-30px)}}
-@media (prefers-reduced-motion:reduce){.float,.wax,.dust span,.sparks span{animation:none!important}}
+.ready{max-width:34rem;margin:0 auto;text-align:center}
+.ready h2{font-size:clamp(1.4rem,6vw,2rem);letter-spacing:.06em;animation:mc-rise .9s var(--ease) both}
+.ready button{margin:.35rem;animation:mc-rise .9s var(--ease) .25s both}
+@keyframes mc-rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes mc-float{50%{transform:translateY(-8px)}}
+@keyframes mc-glow{50%{filter:drop-shadow(0 0 14px #f3d98e)}}
+@keyframes mc-sheen{60%,to{background-position:-50% 0}}
+@keyframes mc-drift{to{transform:translateY(-34px);opacity:.8}}
+@keyframes mc-burst{15%{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+@media (prefers-reduced-motion:reduce){.float,.wax,.wax::after,.dust span,.sparks span,.greeting p,.prompt{animation:none!important}}
