@@ -78,7 +78,8 @@ function draw() {
   $('rows').replaceChildren(...shown.map((m) => {
     const tr = document.createElement('tr'), act = el('td', '');
     act.append(...actions(m));
-    tr.append(el('td', m.name), el('td', m.status), act);
+    const st = el('td', ''); st.append(Object.assign(el('span', m.status), { className: `chip ${m.status}` }));
+    tr.append(el('td', m.name), st, act);
     return tr;
   }));
 }
