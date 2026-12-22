@@ -1,11 +1,14 @@
+import { swap } from './motion.js';
 const $ = (id) => document.getElementById(id);
 let letter;
 
 function show(open) {
-  $('letter-view').hidden = !open;
-  $('welcome').hidden = open;
-  document.querySelector('body > header').hidden = open;
-  scrollTo(0, 0);
+  swap(() => {
+    $('letter-view').hidden = !open;
+    $('welcome').hidden = open;
+    scrollTo(0, 0);
+    (open ? $('letter-view') : $('stage')).querySelector(open ? 'h2' : '.wax, button')?.focus({ preventScroll: true });
+  }, open ? 2 : 1);
 }
 
 function render({ name, message, remarks }) {
@@ -37,7 +40,6 @@ export function initLetter() {
     letter = e.detail;
     render(letter);
     show(true);
-    $('letter-view').querySelector('h2').focus({ preventScroll: true });
   });
   $('pdf').onclick = download;
   $('print').onclick = () => print();
