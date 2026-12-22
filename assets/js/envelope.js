@@ -7,9 +7,11 @@ let busy = false;
 function scatter(box, count) {
   for (let i = 0; i < count; i++) {
     const dot = box.appendChild(document.createElement('span'));
+    const t = 14 + Math.random() * 14;
     dot.style.setProperty('--x', `${Math.random() * 100}%`);
-    dot.style.setProperty('--y', `${Math.random() * 100}%`);
-    dot.style.setProperty('--d', `${(Math.random() * -8).toFixed(1)}s`);
+    dot.style.setProperty('--s', `${(2 + Math.random() * 3).toFixed(1)}px`);
+    dot.style.setProperty('--t', `${t.toFixed(1)}s`);
+    dot.style.setProperty('--d', `${(-Math.random() * t).toFixed(1)}s`);
   }
 }
 
@@ -53,7 +55,15 @@ function fail(title, text) {
 const notFound = () => fail('THIS PRESENT COULD NOT BE FOUND.', 'Please check the link you received from Mayorcity, or ask for it to be sent again.');
 
 export async function initEnvelope() {
-  scatter($('dust'), 18);
+  scatter($('dust'), 36);
+  const colors = ['#f6e7bb', '#ffd98a', '#9fe3c4', '#fff5dc'];
+  for (let i = 0; i < 18; i++) {   // string of lights along the wire
+    const x = i / 17 * 100, t = (x % 25) / 25, bulb = $('lights').appendChild(document.createElement('span'));
+    bulb.style.setProperty('--x', `${x}%`);
+    bulb.style.setProperty('--y', `${(8 + 104 * t * (1 - t)) / 40 * 56}px`);
+    bulb.style.setProperty('--c', colors[i % 4]);
+    bulb.style.setProperty('--d', `${(i * 0.37 % 2.5).toFixed(2)}s`);
+  }
   const preview = new URLSearchParams(location.search).has('preview') && sessionStorage.getItem('mc-preview');
   const token = preview ? 'preview' : location.pathname.match(/^\/p\/([\w-]+)/)?.[1] ?? new URLSearchParams(location.hash.slice(1)).get('t');
   addEventListener('hashchange', () => location.reload());
