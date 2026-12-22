@@ -18,3 +18,18 @@
 @keyframes mc-reveal{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.cert,.cert>*,#closing>*{animation:none!important}}
 @media print{.cert{width:297mm;height:209mm;margin:0;box-shadow:none;animation:none}.cert>*{animation:none}}
+/* ---- Certificate polish ---- */
+.cert{background:radial-gradient(circle at 50% 46%,#fffef8 18%,transparent 62%),repeating-radial-gradient(circle at 50% 50%,transparent 0 .9cqw,#b0904f12 .9cqw 1cqw),repeating-conic-gradient(from 0deg at 50% 50%,#b0904f0d 0 .5deg,transparent .5deg 4deg),#f6edd5}
+.cert::before{border-image:none;box-shadow:inset 0 0 0 .9cqw #0c2a20,inset 0 0 0 1.1cqw #c5a35e}
+.cert .orn{width:11cqw;z-index:1;animation:none;max-width:none;margin:0}
+.cert .orn.tl{top:3cqw;left:3cqw}.cert .orn.tr{top:3cqw;right:3cqw}.cert .orn.bl{bottom:3cqw;left:3cqw}.cert .orn.br{bottom:3cqw;right:3cqw}
+.cert::after{background:none}
+.cert>p.sans:first-of-type{color:#8a6d2f}
+.title{font:600 3cqw Cinzel,serif;letter-spacing:.14em;background:linear-gradient(110deg,#6f5420,#b08d45 40%,#8a6a2b 70%,#c6a45a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{padding:0 3cqw .5cqw;font-size:6.6cqw;background:linear-gradient(110deg,#6f5420,#b08d45 40%,#8a6a2b 70%,#c6a45a);-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:0;position:relative}
+.who::after{content:"";position:absolute;left:5%;right:5%;bottom:0;height:.8cqw;background:linear-gradient(90deg,transparent,#b0904f 20%,#b0904f 80%,transparent) center/100% 1px no-repeat,radial-gradient(circle,#b0904f 0 .45cqw,transparent .5cqw) center/1cqw 1cqw no-repeat}
+.cert .identity{font:600 3cqw Cinzel,serif;letter-spacing:.12em;padding:1.1cqw 6cqw;background:linear-gradient(#123d2d,#071d15);box-shadow:0 1.2cqw 2cqw #0006;border-block:.35cqw solid #c5a35e}
+.cert .identity{background-image:linear-gradient(#123d2d,#071d15)}
+.award-title{font:600 2.3cqw Cinzel,serif;letter-spacing:.1em;color:#8a6d2f}
+.foot::after{box-shadow:0 .8cqw 1.6cqw #0005,inset 0 0 0 .6cqw #f6e7bb}
+@media print{.cert .orn{display:block}}
