@@ -1,10 +1,13 @@
+import { swap } from './motion.js';
 const $ = (id) => document.getElementById(id);
 let person;
 
 function go(id) {
-  for (const view of ['letter-view', 'award-view', 'closing']) $(view).hidden = view !== id;
-  scrollTo(0, 0);
-  $(id).querySelector('h2').focus({ preventScroll: true });
+  swap(() => {
+    for (const view of ['letter-view', 'award-view', 'closing']) $(view).hidden = view !== id;
+    scrollTo(0, 0);
+    $(id).querySelector('h2').focus({ preventScroll: true });
+  }, id === 'letter-view' ? 2 : id === 'award-view' ? 3 : 4);
 }
 
 function render({ name, award, citation }) {
