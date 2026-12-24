@@ -15,6 +15,8 @@ async function show(db) {
   initDashboard(db);
 }
 async function start() {
+  // Hold the form until sign-in is ready, so it is never posted to the static page (HTTP 405).
+  $('login').onsubmit = (e) => { e.preventDefault(); say('Still loading. Try again in a moment, or refresh the page.'); };
   try {
     const { getClient } = await import('./supabase.js');
     const db = await getClient();
