@@ -44,6 +44,37 @@ const preview = (p) => {
 };
 const link = (m) => `${location.origin}/p/${m.token}`;
 
+// The WhatsApp note opens with the name used in the letter ("Moyo!!!", "Aburo miiii!"),
+// and its wording varies from person to person so it does not read like a broadcast.
+const OPENERS = [
+  'I have been thinking about you this Christmas, and I did not want to send you just a general greeting.',
+  'Before the Christmas rush carries us away, I wanted to reach you personally.',
+  'This one is not for the group chat. It is for you.',
+  'As the year winds down, you crossed my mind, and I have something to give you.',
+  'I kept something aside for you this Christmas.'
+];
+const MIDDLES = [
+  'There is a letter waiting for you, with your name on it and words meant for you alone.',
+  'I have put some words together about the you I saw this year.',
+  'Inside your envelope is what I would love you to hear from me.',
+  'Your own Christmas letter and end-of-year recognition are ready.',
+  'I wrote down a few things about you that I do not want to leave unsaid.'
+];
+const CLOSERS = [
+  'Find a quiet minute, open it and tell me how it made you feel.',
+  'Open it when you can sit and enjoy it. I will be glad to hear from you.',
+  'Go on, open it. Then send me your reaction.',
+  'Take your time with it, and let me know when you have read it.'
+];
+function whatsappText(m) {
+  const first = m.message.trim().split('\n')[0].trim().replace(/[,;:]+$/, '');
+  const greeting = first && first.length <= 30 ? (/[!?]|\p{Extended_Pictographic}$/u.test(first) ? first : `${first},`) : `${m.name.trim()},`;
+  let h = 0;
+  for (const c of norm(m.name)) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  const pick = (a, d) => a[Math.floor(h / d) % a.length];
+  return `${greeting}\n\n${pick(OPENERS, 1)}\n\n${pick(MIDDLES, 5)}\n\nHere is your envelope:\n${link(m)}\n\n${pick(CLOSERS, 25)}\n\nIf you wish to share it on your status, please tag or mention me.\n\nMerry Christmas!\n— Mayorcity`;
+}
+
 function actions(m) {
   const out = [
     el('button', 'Edit', () => { const f = $('present'); for (const k of ['id', ...KEYS]) f.elements[k].value = m[k]; f.scrollIntoView(); }),
@@ -56,7 +87,7 @@ function actions(m) {
       el('button', 'Copy link', () => navigator.clipboard.writeText(link(m)).then(() => say('Link copied.'), () => say(link(m)))),
       el('button', 'Open link', () => open(link(m), '_blank', 'noopener')),
       el('button', 'WhatsApp', () => {
-        $('wa').value = `Hello ${m.name}!\n\nMayorcity has prepared something special for you this Christmas.\n\nYour personalised Christmas present and end-of-year recognition are ready.\n\nOpen your personal envelope here:\n\n${link(m)}\n\nMerry Christmas!\n\n— Mayorcity`;
+        $('wa').value = whatsappText(m);
         $('share').showModal();
       }));
     if (m.status === 'published') out.push(to('Mark sent', 'sent'));
